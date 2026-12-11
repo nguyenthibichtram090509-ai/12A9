@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#bfe8d9">
+<meta name="description" content="MintStudy - Gia sư AI và không gian học tập miễn phí, dễ sử dụng.">
+<title>Nhóm 2.1 12A9 — MintStudy</title>
+<style>
+:root{
+  --bg:#f3faf7;--panel:#ffffff;--mint:#bfe8d9;--mint2:#e2f5ed;
+  --teal:#287c6b;--dark:#234b45;--text:#29443f;--muted:#78918a;
+  --line:#e4efea;--shadow:0 12px 35px #315c4d12
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+input,textarea,select{font-size:16px} /* Chống iPhone/Safari tự phóng to khi bấm vào ô nhập */
+button{cursor:pointer;border:0;transition:transform .14s ease,filter .14s ease,background-color .14s ease}
+button:active{transform:scale(.98)}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.side{background:#fbfefc;border-right:1px solid var(--line);padding:25px 17px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 9px 27px}
+.logo{width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,#bcebd9,#d7eafa);display:grid;place-items:center;font-size:22px}
+.brand b{font-size:19px;letter-spacing:-.5px}
+.brand small{display:block;color:var(--muted);font-size:11px}
+.navlabel{font-size:10px;letter-spacing:1.5px;color:#9aafa8;font-weight:800;padding:14px 12px 8px}
+.nav{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:13px;color:#648078;margin:3px 0;text-align:left;width:100%;background:transparent;font-weight:600}
+.nav:hover,.nav.active{background:var(--mint2);color:var(--teal)}
+.nav .ico{width:21px;text-align:center;font-size:17px}
+.sidebottom{position:absolute;bottom:20px;left:18px;right:18px;background:#f0f8f4;border-radius:16px;padding:14px;font-size:12px;color:#6d8980}
+.main{padding:28px clamp(18px,4vw,52px);max-width:1500px;width:100%;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}
+.eyebrow{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
+.top h1{font-size:26px;margin:4px 0 0;letter-spacing:-.8px}
+.date{color:var(--muted);font-size:13px}
+.avatar{width:42px;height:42px;border-radius:50%;background:#e2f2eb;display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.view{display:none}
+.view.active{display:block}
+.hero{background:linear-gradient(112deg,#dff4eb,#e9f3fb 75%,#f2effb);border-radius:25px;padding:28px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:var(--shadow);margin-bottom:22px;overflow:hidden}
+.hero h2{font-size:25px;line-height:1.25;margin:7px 0 8px;max-width:540px}
+.hero p{color:#648078;margin:0 0 18px}
+.heroart{font-size:76px;filter:drop-shadow(0 10px 12px #598c7c22);padding:0 25px}
+.btn{background:var(--teal);color:#fff;border-radius:12px;padding:12px 17px;font-weight:700;box-shadow:0 5px 12px #287c6b22;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover:not(:disabled){filter:brightness(.96);transform:translateY(-1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn.secondary{background:#e7f4ee;color:var(--teal);box-shadow:none}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--text);box-shadow:none}
+.btn.small{padding:9px 13px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:17px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:var(--shadow);min-width:0}
+.span4{grid-column:span 4}.span5{grid-column:span 5}.span7{grid-column:span 7}.span12{grid-column:span 12}
+.stat{display:flex;align-items:center;gap:12px}
+.staticon{width:43px;height:43px;border-radius:14px;background:var(--mint2);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.stat strong{font-size:22px;display:block}.stat small{color:var(--muted)}
+h3{margin:0 0 13px;font-size:16px}
+.muted{color:var(--muted)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.quick button{padding:15px 10px;border-radius:15px;background:#f5faf7;color:var(--text);text-align:left;border:1px solid var(--line)}
+.quick button:hover{background:var(--mint2)}
+.quick i{font-style:normal;font-size:22px;display:block;margin-bottom:8px}
+.quick b{font-size:13px}.quick small{display:block;color:var(--muted);font-size:11px}
+.field{width:100%;padding:12px 13px;border:1px solid #dceae4;border-radius:12px;background:#fcfefd;color:var(--text);outline:none}
+.field:focus{border-color:#82cbb1;box-shadow:0 0 0 3px #bfe8d944}
+textarea.field{min-height:110px;resize:vertical}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.stack{display:grid;gap:12px}
+.result{white-space:pre-wrap;background:#f7fbf9;border:1px solid var(--line);padding:16px;border-radius:14px;min-height:80px;line-height:1.7;word-break:break-word;font-size:15px}
+.pill{font-size:11px;font-weight:800;background:var(--mint2);color:var(--teal);padding:5px 10px;border-radius:20px}
+.featuretitle{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}
+.tab{padding:8px 12px;border-radius:10px;background:#f1f7f4;color:#668078;font-size:13px;font-weight:700}
+.tab.active{background:var(--mint2);color:var(--teal)}
+.listitem{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.listitem:last-child{border:0}
+.tag{font-size:11px;color:#729087;background:#f2f7f4;border-radius:7px;padding:4px 8px}
+.progress{height:8px;border-radius:10px;background:#edf4f0;overflow:hidden}
+.progress span{height:100%;display:block;background:#8bcbb2;border-radius:10px;transition:width .25s ease}
+.flash{min-height:190px;background:linear-gradient(135deg,#e6f5ee,#eef4fb);border-radius:18px;padding:25px;display:grid;place-items:center;text-align:center}
+.flash strong{font-size:20px;max-width:680px}
+.flash p{color:#6f8980}
+.timer{font-size:56px;font-weight:800;letter-spacing:2px;text-align:center;color:var(--teal);padding:10px}
+.notice{background:#fff7e9;color:#886b38;padding:12px 14px;border-radius:12px;font-size:12px;line-height:1.55}
+.foot{color:#9aafa8;text-align:center;font-size:11px;padding:25px}
+.preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;margin-top:4px}
+.thumb-card{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f7fbf9;padding:5px}
+.thumb-card img{width:100%;height:84px;object-fit:cover;border-radius:8px;display:block}
+.thumb-card small{display:block;font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
+.thumb-del{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:#29443fd9;color:#fff;font-size:12px;line-height:1;display:grid;place-items:center}
+@media(max-width:850px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;z-index:20;top:auto;bottom:0;height:auto;width:100%;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);display:flex;overflow-x:auto;background:#fffffffa;backdrop-filter:blur(12px)}
+  .brand,.navlabel,.sidebottom{display:none}
+  .nav{min-width:66px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 6px;margin:0;font-size:10px;flex-shrink:0}
+  .nav .ico{font-size:18px}
+  .main{padding:16px 14px 96px}
+  .top{margin-bottom:16px}
+  .top h1{font-size:21px}
+  .hero{padding:20px;border-radius:20px}.hero h2{font-size:21px}.heroart{font-size:44px;padding:0}
+  .grid{gap:11px}.span4,.span5,.span7{grid-column:span 6}
+  .quick{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){
+  .span4,.span5,.span7{grid-column:span 12}
+  .heroart,.date{display:none}.card{padding:15px}
+  #tutorSubmitBtn,#summarySubmitBtn,#quizSubmitBtn{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="logo">🌿</div>
+      <div><b>MintStudy</b><small>Learn gently, grow daily</small></div>
+    </div>
+    <div class="navlabel">KHÔNG GIAN HỌC TẬP</div>
+    <button class="nav active" data-view="home"><span class="ico">⌂</span>Tổng quan</button>
+    <button class="nav" data-view="tutor"><span class="ico">✦</span>Gia sư AI</button>
+    <button class="nav" data-view="summary"><span class="ico">▤</span>Tóm tắt SGK</button>
+    <button class="nav" data-view="flashcards"><span class="ico">▧</span>Flashcards</button>
+    <button class="nav" data-view="quiz"><span class="ico">✓</span>Luyện tập</button>
+    <button class="nav" data-view="planner"><span class="ico">◷</span>Kế hoạch</button>
+    <button class="nav" data-view="notes"><span class="ico">✎</span>Sổ tay</button>
+    <button class="nav" data-view="settings"><span class="ico">⚙</span>Cài đặt</button>
+    <div class="sidebottom">🍃 Học từng chút một mỗi ngày cũng là tiến bộ.</div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div>
+        <div class="eyebrow">YOUR PERSONAL STUDY SPACE</div>
+        <h1 id="pageTitle">Chào bạn, hôm nay mình học gì?</h1>
+      </div>
+      <div class="row">
+        <div class="date" id="today"></div>
+        <div class="avatar">🌱</div>
+      </div>
+    </header>
+
+    <section class="view active" id="home">
+      <div class="hero">
+        <div>
+          <span class="pill">✨ TRỢ LÝ HỌC TẬP CỦA BẠN</span>
+          <h2>Học thông minh hơn,<br>nhẹ nhàng hơn mỗi ngày.</h2>
+          <p>Gửi tối đa 10 ảnh đề bài một lúc, giải chi tiết từng bước ngay trên điện thoại.</p>
+          <button class="btn" onclick="show('tutor')">Bắt đầu học cùng AI →</button>
+        </div>
+        <div class="heroart">📚</div>
+      </div>
+      <div class="grid">
+        <div class="card span4"><div class="stat"><div class="staticon">⏱️</div><div><strong id="studyMins">0 phút</strong><small>Thời gian học hôm nay</small></div></div></div>
+        <div class="card span4"><div class="stat"><div class="staticon">📝</div><div><strong id="noteCount">0</strong><small>Ghi chú đã lưu</small></div></div></div>
+        <div class="card span4"><div class="stat"><div class="staticon">🌟</div><div><strong id="taskCount">0</strong><small>Nhiệm vụ đang theo dõi</small></div></div></div>
+
+        <div class="card span7">
+          <div class="featuretitle"><h3>Khám phá công cụ học tập</h3><span class="pill">4 lối tắt</span></div>
+          <div class="quick">
+            <button onclick="show('tutor')"><i>📸</i><b>Giải bài tập</b><small>Tối đa 10 ảnh & chữ</small></button>
+            <button onclick="show('summary')"><i>📖</i><b>Tóm tắt SGK</b><small>Ý chính, công thức</small></button>
+            <button onclick="show('flashcards')"><i>🧠</i><b>Flashcards</b><small>Ghi nhớ chủ động</small></button>
+            <button onclick="show('quiz')"><i>🎯</i><b>Tự kiểm tra</b><small>Luyện tập kiến thức</small></button>
+          </div>
+        </div>
+
+        <div class="card span5">
+          <h3>🍀 Mục tiêu hôm nay</h3>
+          <p class="muted" style="font-size:13px">Hoàn thành một phiên học tập tập trung.</p>
+          <div class="progress"><span id="goalBar" style="width:0%"></span></div>
+          <div class="row" style="justify-content:space-between;margin-top:10px">
+            <small class="muted">Mục tiêu 25 phút</small>
+            <b id="goalText">0 / 25 phút</b>
+          </div>
+          <button class="btn secondary small" style="margin-top:14px" onclick="show('planner')">Mở đồng hồ tập trung</button>
+        </div>
+
+        <div class="card span12">
+          <div class="featuretitle"><h3>Ghi chú gần đây</h3><button class="btn ghost small" onclick="show('notes')">Xem sổ tay</button></div>
+          <div id="recentNotes" class="muted">Chưa có ghi chú. Hãy lưu lại điều bạn vừa học nhé!</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="tutor">
+      <div class="card">
+        <div class="featuretitle">
+          <div>
+            <span class="eyebrow">AI STUDY BUDDY</span>
+            <h2 style="margin:4px 0">Gia sư AI ✨</h2>
+            <div class="muted">Chọn tối đa 10 ảnh đề bài từ thư viện hoặc nhập câu hỏi.</div>
+          </div>
+          <span class="pill">Tối đa 10 ảnh / lượt</span>
+        </div>
+
+        <div class="stack">
+          <label><b>1. Chọn môn học</b></label>
+          <div class="tabs" id="subjectTabs">
+            <button class="tab active" data-subject="Toán">📐 Toán</button>
+            <button class="tab" data-subject="Ngữ văn">📖 Ngữ văn</button>
+            <button class="tab" data-subject="Tiếng Anh">🌍 Tiếng Anh</button>
+            <button class="tab" data-subject="Vật lý">⚡ Vật lý</button>
+            <button class="tab" data-subject="Hóa học">⚗️ Hóa học</button>
+            <button class="tab" data-subject="Sinh học">🧬 Sinh học</button>
+            <button class="tab" data-subject="Lịch sử">🏛️ Lịch sử</button>
+            <button class="tab" data-subject="Địa lý">🌏 Địa lý</button>
+            <button class="tab" data-subject="Tin học">💻 Tin học</button>
+            <button class="tab" data-subject="Khác">📚 Môn khác</button>
+          </div>
+
+          <label><b>2. Chọn cách học</b></label>
+          <div class="tabs" id="tutorTabs">
+            <button class="tab active" data-mode="solve">Giải chi tiết</button>
+            <button class="tab" data-mode="hint">Gợi ý từng bước</button>
+            <button class="tab" data-mode="explain">Giải thích kiến thức</button>
+          </div>
+
+          <label><b>3. Chọn ảnh bài tập (tối đa 10 ảnh) hoặc nhập đề</b></label>
+          <div class="row">
+            <label class="btn secondary small">
+              🖼️ Chọn ảnh từ máy (tối đa 10)
+              <input id="tutorImage" type="file" accept="image/*" multiple hidden>
+            </label>
+            <button class="btn ghost small" type="button" onclick="clearAllImages()">Xóa hết ảnh</button>
+            <span class="muted" id="imageCountText" style="font-size:12px">Đã chọn: 0 / 10 ảnh</span>
+          </div>
+
+          <div id="tutorPreview" class="preview-grid"></div>
+
+          <textarea id="tutorInput" class="field" placeholder="Có thể bỏ trống nếu đã chọn ảnh rõ đề, hoặc ghi thêm yêu cầu (VD: giải câu 1, 3, 5)..."></textarea>
+
+          <button class="btn" id="tutorSubmitBtn" onclick="askAI('tutor')">✦ Giải bài ngay</button>
+
+          <div id="tutorStatus" class="muted"></div>
+          <div id="tutorResult" class="result">Câu trả lời sẽ xuất hiện ở đây.</div>
+          <div class="row">
+            <button class="btn ghost small" onclick="copyResult('tutorResult')">Sao chép</button>
+            <button class="btn ghost small" onclick="saveResult('tutorResult', 'Lời giải — ' + currentSubject)">Lưu vào sổ tay</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="summary">
+      <div class="card stack">
+        <span class="eyebrow">KNOWLEDGE ORGANIZER</span>
+        <h2 style="margin:0">Tóm tắt SGK 📖</h2>
+        <p class="muted" style="margin:0">Chuyển bài học dài thành kiến thức trọng tâm dễ ôn tập.</p>
+        <input id="summaryTitle" class="field" placeholder="Tên bài / môn học (không bắt buộc)">
+        <textarea id="summaryInput" class="field" style="min-height:170px" placeholder="Dán nội dung SGK hoặc ghi chép vào đây..."></textarea>
+        <button class="btn" id="summarySubmitBtn" onclick="askAI('summary')">✦ Tạo bản tóm tắt</button>
+        <div id="summaryStatus" class="muted"></div>
+        <div id="summaryResult" class="result">Bản tóm tắt sẽ xuất hiện ở đây.</div>
+        <div class="row">
+          <button class="btn ghost small" onclick="copyResult('summaryResult')">Sao chép</button>
+          <button class="btn ghost small" onclick="saveSummaryNote()">Lưu sổ tay</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="flashcards">
+      <div class="grid">
+        <div class="card span12 stack">
+          <span class="eyebrow">ACTIVE RECALL</span>
+          <h2 style="margin:0">Flashcards 🧠</h2>
+          <p class="muted" style="margin:0">Nhập mỗi thẻ trên một dòng, phân tách mặt trước và mặt sau bằng dấu <code>:</code> hoặc <code>-</code>.</p>
+          <textarea id="flashInput" class="field" placeholder="Ví dụ:&#10;Định luật bảo toàn khối lượng: Tổng khối lượng các chất tham gia bằng tổng khối lượng sản phẩm&#10;Photosynthesis: Quá trình quang hợp ở thực vật"></textarea>
+          <button class="btn" onclick="makeCards()">Tạo thẻ ghi nhớ</button>
+        </div>
+        <div class="card span12">
+          <div class="flash" id="flashCard">
+            <div>
+              <span class="pill">THẺ 0 / 0</span>
+              <p>Thẻ ghi nhớ của bạn sẽ hiện ở đây.</p>
+              <strong>🌿 Bắt đầu bằng cách tạo thẻ</strong>
+            </div>
+          </div>
+          <div class="row" style="justify-content:center;margin-top:14px">
+            <button class="btn ghost" onclick="prevCard()">← Trước</button>
+            <button class="btn secondary" onclick="flipCard()">Lật thẻ</button>
+            <button class="btn" onclick="nextCard()">Tiếp →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="quiz">
+      <div class="card stack">
+        <span class="eyebrow">PRACTICE MAKES PROGRESS</span>
+        <h2 style="margin:0">Luyện tập & tự kiểm tra 🎯</h2>
+        <p class="muted" style="margin:0">Dán nội dung bài học để AI tạo bộ câu hỏi trắc nghiệm ôn tập.</p>
+        <textarea id="quizInput" class="field" placeholder="Dán nội dung bài học để AI tạo câu hỏi trắc nghiệm..."></textarea>
+        <button class="btn" id="quizSubmitBtn" onclick="askAI('quiz')">✦ Tạo bộ câu hỏi bằng AI</button>
+        <div id="quizStatus" class="muted"></div>
+        <div id="quizResult" class="result">Bộ câu hỏi sẽ xuất hiện ở đây.</div>
+        <div class="row">
+          <button class="btn ghost small" onclick="copyResult('quizResult')">Sao chép câu hỏi</button>
+          <button class="btn ghost small" onclick="saveResult('quizResult','Bộ câu hỏi ôn tập')">Lưu bộ câu hỏi</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="planner">
+      <div class="grid">
+        <div class="card span7 stack">
+          <span class="eyebrow">FOCUS MODE</span>
+          <h2 style="margin:0">Đồng hồ tập trung 🍃</h2>
+          <p class="muted" style="margin:0">Một phiên học nhỏ, tập trung trọn vẹn.</p>
+          <div class="timer" id="timer">25:00</div>
+          <div class="row" style="justify-content:center">
+            <button class="btn" id="timerStart" onclick="toggleTimer()">▶ Bắt đầu</button>
+            <button class="btn ghost" onclick="resetTimer()">↺ Đặt lại</button>
+          </div>
+          <div class="tabs" style="justify-content:center">
+            <button class="tab active" onclick="setTimer(25,this)">25 phút</button>
+            <button class="tab" onclick="setTimer(15,this)">15 phút</button>
+            <button class="tab" onclick="setTimer(5,this)">Nghỉ 5 phút</button>
+          </div>
+          <div class="muted" id="timerMessage" style="text-align:center">Tắt thông báo và bắt đầu nhé!</div>
+        </div>
+
+        <div class="card span5 stack">
+          <h3>📅 Danh sách việc cần học</h3>
+          <input id="taskInput" class="field" placeholder="Ví dụ: Ôn chương 2 môn Hóa" onkeydown="if(event.key==='Enter')addTask()">
+          <button class="btn secondary" onclick="addTask()">+ Thêm nhiệm vụ</button>
+          <div id="tasks"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="notes">
+      <div class="card stack">
+        <span class="eyebrow">MY KNOWLEDGE LIBRARY</span>
+        <h2 style="margin:0">Sổ tay học tập ✎</h2>
+        <p class="muted" style="margin:0">Lưu lời giải, bản tóm tắt và những điều quan trọng.</p>
+        <input id="noteTitle" class="field" placeholder="Tiêu đề ghi chú">
+        <textarea id="noteBody" class="field" placeholder="Viết điều bạn muốn ghi nhớ..."></textarea>
+        <button class="btn" onclick="addNote()">Lưu ghi chú</button>
+        <div class="featuretitle">
+          <h3>Ghi chú đã lưu</h3>
+          <button class="btn ghost small" onclick="exportNotes()">Xuất sổ tay (.txt)</button>
+        </div>
+        <div id="notesList"></div>
+      </div>
+    </section>
+
+    <section class="view" id="settings">
+      <div class="card stack">
+        <span class="eyebrow">PERSONALIZE YOUR STUDY</span>
+        <h2 style="margin:0">Cài đặt MintStudy ⚙</h2>
+        <div class="notice">
+          <b>Kết nối AI miễn phí:</b> Ứng dụng dùng Gemini 2.5 Flash qua gói miễn phí của Google AI Studio (có giới hạn lượt dùng và có thể thay đổi theo tài khoản/khu vực). Mỗi người dùng cần tự thêm API key của mình; không có API key dùng chung được nhúng trong file.
+        </div>
+        <h3>🔑 Khóa Gemini API</h3>
+        <p class="muted" style="margin:0">Tạo API key trong Google AI Studio, sau đó dán vào ô bên dưới. Khóa chỉ được lưu trên trình duyệt của thiết bị này.</p>
+        <p style="margin:0"><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="color:var(--teal);font-weight:700">Mở Google AI Studio để tạo API key ↗</a></p>
+        <input id="geminiApiKey" class="field" type="password" autocomplete="off" placeholder="Dán Gemini API key tại đây">
+        <div class="row">
+          <button class="btn" type="button" onclick="saveGeminiKey()">Lưu API key trên thiết bị</button>
+          <button class="btn ghost" type="button" onclick="removeGeminiKey()">Xóa API key</button>
+        </div>
+        <div id="apiKeyStatus" class="muted" role="status">Chưa kiểm tra kết nối.</div>
+        <button class="btn secondary" type="button" onclick="testGeminiConnection()">Kiểm tra kết nối AI</button>
+        <div class="notice">
+          <b>Lưu ý bảo mật:</b> Không gửi API key cho người khác, không đăng file có chứa khóa lên mạng và không dùng chung một khóa trong bản nộp công khai. Nếu chia sẻ ứng dụng cho cả lớp, mỗi bạn nên tự nhập khóa riêng trên thiết bị của mình. Google có thể xử lý nội dung gửi lên theo điều khoản của gói miễn phí; không gửi thông tin cá nhân hoặc dữ liệu nhạy cảm.
+        </div>
+        <h3>Quyền riêng tư và dữ liệu học tập</h3>
+        <p class="muted">Ảnh bài tập chỉ được gửi khi bạn bấm giải bài. Ghi chú, nhiệm vụ, thời gian học và API key được lưu cục bộ trên trình duyệt của bạn. Xóa dữ liệu trình duyệt có thể làm mất các dữ liệu đã lưu tại đây.</p>
+        <button class="btn ghost" onclick="resetAll()">Xóa dữ liệu học tập trên thiết bị này</button>
+      </div>
+    </section>
+
+    <div class="foot">
+      MintStudy · Học nhẹ nhàng, tiến bộ mỗi ngày 🌱<br>
+      Dữ liệu ghi chú và nhiệm vụ được lưu cục bộ trên thiết bị này.
+    </div>
+  </main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const MAX_IMAGES = 10;
+const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB mỗi ảnh gốc trước khi nén
+
+let currentMode = 'solve';
+let currentSubject = 'Toán';
+let pickedImages = [];
+let cards = [], cardIndex = 0, cardBack = false;
+let selectedMinutes = 25, seconds = 1500, timerId = null;
+
+const read = (k, d) => {
+  try { return JSON.parse(localStorage.getItem('mint_' + k)) ?? d; }
+  catch { return d; }
+};
+const write = (k, v) => localStorage.setItem('mint_' + k, JSON.stringify(v));
+
+function show(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === id));
+  document.querySelectorAll('.nav').forEach(n => n.classList.toggle('active', n.dataset.view === id));
+  const names = {
+    home: 'Chào bạn, hôm nay mình học gì?',
+    tutor: 'Gia sư AI',
+    summary: 'Tóm tắt SGK',
+    flashcards: 'Flashcards',
+    quiz: 'Luyện tập',
+    planner: 'Kế hoạch học',
+    notes: 'Sổ tay học tập',
+    settings: 'Cài đặt'
+  };
+  $('pageTitle').textContent = names[id] || 'MintStudy';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.querySelectorAll('.nav').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
+$('today').textContent = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' });
+
+document.querySelectorAll('#tutorTabs .tab').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#tutorTabs .tab').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    currentMode = b.dataset.mode;
+  };
+});
+
+document.querySelectorAll('#subjectTabs .tab').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#subjectTabs .tab').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    currentSubject = b.dataset.subject;
+  };
+});
+
+$('tutorImage').onchange = async e => {
+  const files = Array.from(e.target.files || []);
+  e.target.value = '';
+  if (!files.length) return;
+
+  const remain = MAX_IMAGES - pickedImages.length;
+  if (remain <= 0) {
+    alert(`Mỗi lượt chỉ chọn tối đa ${MAX_IMAGES} ảnh nhé. Hãy xóa bớt ảnh nếu muốn đổi.`);
+    return;
+  }
+
+  const chosen = files.slice(0, remain);
+  if (files.length > remain) {
+    alert(`Chỉ thêm được ${remain} ảnh nữa để đủ tối đa ${MAX_IMAGES} ảnh/lượt.`);
+  }
+
+  $('imageCountText').textContent = 'Đang xử lý ảnh...';
+
+  for (const f of chosen) {
+    if (!f.type.startsWith('image/')) continue;
+    if (f.size > MAX_FILE_SIZE) {
+      alert(`Ảnh "${f.name}" lớn hơn 10MB, vui lòng chọn ảnh nhẹ hơn.`);
+      continue;
+    }
+    try {
+      const dataUrl = await compressImage(f);
+      pickedImages.push({ name: f.name, dataUrl });
+    } catch {
+      alert(`Không đọc được ảnh "${f.name}".`);
+    }
+  }
+  renderImagePreviews();
+};
+
+function renderImagePreviews() {
+  $('imageCountText').textContent = `Đã chọn: ${pickedImages.length} / ${MAX_IMAGES} ảnh`;
+  $('tutorPreview').innerHTML = pickedImages.map((img, idx) => `
+    <div class="thumb-card">
+      <button type="button" class="thumb-del" title="Xóa ảnh này" onclick="removeImage(${idx})">✕</button>
+      <img src="${img.dataUrl}" alt="${esc(img.name)}">
+      <small>${esc(img.name)}</small>
+    </div>
+  `).join('');
+}
+
+function removeImage(idx) {
+  pickedImages.splice(idx, 1);
+  renderImagePreviews();
+}
+
+function clearAllImages() {
+  pickedImages = [];
+  renderImagePreviews();
+}
+
+function compressImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = 1280;
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', 0.78));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function getGeminiKey() {
+  return (localStorage.getItem('mint_gemini_api_key') || '').trim();
+}
+
+function saveGeminiKey() {
+  const key = $('geminiApiKey').value.trim();
+  if (!key) {
+    $('apiKeyStatus').textContent = 'Bạn chưa nhập API key.';
+    return;
+  }
+  localStorage.setItem('mint_gemini_api_key', key);
+  $('apiKeyStatus').textContent = 'Đã lưu khóa trên thiết bị này. Hãy bấm “Kiểm tra kết nối AI”.';
+  $('geminiApiKey').value = '';
+}
+
+function removeGeminiKey() {
+  localStorage.removeItem('mint_gemini_api_key');
+  $('geminiApiKey').value = '';
+  $('apiKeyStatus').textContent = 'Đã xóa API key khỏi trình duyệt này.';
+}
+
+async function requestGemini(prompt, instruction, images = [], timeoutMs = 65000) {
+  const apiKey = getGeminiKey();
+  if (!apiKey) {
+    throw new Error('Bạn cần thêm Gemini API key trong mục Cài đặt trước khi sử dụng AI.');
+  }
+
+  const parts = [{ text: `${instruction}\n\nYêu cầu/nội dung của học sinh:\n${prompt || 'Hãy phân tích nội dung trong ảnh.'}` }];
+  for (const dataUrl of images) {
+    const match = /^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/.exec(dataUrl);
+    if (!match) continue;
+    parts.push({ inline_data: { mime_type: match[1], data: match[2] } });
+  }
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const resp = await fetch(
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey),
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts }],
+          generationConfig: { temperature: 0.5, maxOutputTokens: 4096 }
+        })
+      }
+    );
+
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      const message = data?.error?.message || `Google API trả về mã lỗi ${resp.status}.`;
+      throw new Error(message);
+    }
+    const answer = (data.candidates?.[0]?.content?.parts || [])
+      .map(part => part.text || '')
+      .join('\n')
+      .trim();
+    if (!answer) {
+      const reason = data.promptFeedback?.blockReason;
+      throw new Error(reason ? `Yêu cầu bị bộ lọc an toàn từ chối (${reason}).` : 'AI chưa trả về nội dung. Hãy thử lại với yêu cầu khác.');
+    }
+    return answer;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+async function testGeminiConnection() {
+  const status = $('apiKeyStatus');
+  const key = $('geminiApiKey').value.trim();
+  if (key) localStorage.setItem('mint_gemini_api_key', key);
+  status.textContent = 'Đang kiểm tra kết nối…';
+  try {
+    const answer = await requestGemini('Hãy trả lời đúng một câu: Kết nối thành công.', 'Bạn là trợ lý kiểm tra kết nối.');
+    status.textContent = 'Kết nối thành công ✨ Gemini đã sẵn sàng.';
+  } catch (err) {
+    status.textContent = `Chưa kết nối được: ${err.name === 'AbortError' ? 'Hết thời gian chờ.' : err.message}`;
+  }
+}
+
+async function askAI(kind) {
+  let prompt = '';
+  let mode = kind;
+  let images = [];
+
+  if (kind === 'tutor') {
+    prompt = $('tutorInput').value.trim();
+    images = pickedImages.map(x => x.dataUrl);
+    if (!prompt && !images.length) {
+      alert('Hãy nhập câu hỏi hoặc chọn ít nhất 1 ảnh bài tập nhé.');
+      return;
+    }
+    mode = currentMode;
+  } else if (kind === 'summary') {
+    const title = $('summaryTitle').value.trim();
+    const body = $('summaryInput').value.trim();
+    if (!body) {
+      alert('Hãy dán nội dung SGK cần tóm tắt.');
+      return;
+    }
+    prompt = (title ? `Tên bài: ${title}\n` : '') + body;
+  } else if (kind === 'quiz') {
+    prompt = $('quizInput').value.trim();
+    if (!prompt) {
+      alert('Hãy nhập nội dung bài học để tạo câu hỏi.');
+      return;
+    }
+  }
+
+  const btn = $(kind + 'SubmitBtn');
+  const status = $(kind + 'Status');
+  const out = $(kind + 'Result');
+
+  const instructions = {
+    solve: `Bạn là gia sư ${currentSubject} thân thiện. Giải bài theo từng bước rõ ràng: nêu dữ kiện, kiến thức/công thức áp dụng, trình bày lời giải, kết luận và cách kiểm tra. Nếu ảnh mờ hoặc thiếu chữ, hãy nói rõ, không tự đoán. Giải thích phù hợp với học sinh phổ thông.`,
+    hint: `Bạn là gia sư ${currentSubject}. Gợi mở bằng các bước ngắn để học sinh tự làm, đặt câu hỏi dẫn dắt và chưa đưa toàn bộ đáp án ngay.`,
+    explain: `Bạn là gia sư ${currentSubject}. Giải thích kiến thức từ gốc bằng ngôn ngữ dễ hiểu, có ví dụ minh họa, lỗi sai thường gặp và mẹo ghi nhớ.`,
+    summary: 'Tóm tắt sát nội dung được cung cấp, trình bày theo các mục: Ý chính, Từ khóa quan trọng, Công thức/mốc kiến thức, Ghi nhớ nhanh và Câu hỏi tự ôn. Không tự thêm thông tin không có trong tài liệu.',
+    quiz: 'Tạo 8 câu trắc nghiệm 4 lựa chọn (A, B, C, D) dựa trên nội dung bài học. Đặt đáp án đúng và giải thích ngắn gọn ở cuối. Không hỏi kiến thức ngoài nội dung đã cho.'
+  };
+
+  if (btn) btn.disabled = true;
+  status.textContent = images.length
+    ? `Đang gửi ${images.length} ảnh đến Gemini để phân tích…`
+    : 'Đang kết nối Gemini và tạo câu trả lời…';
+  out.textContent = 'Gia sư AI đang xử lý, bạn chờ một chút nhé…';
+  out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+  try {
+    const answerText = await requestGemini(prompt, instructions[mode], images);
+    out.textContent = answerText;
+    status.textContent = 'Hoàn thành ✨';
+  } catch (err) {
+    const isAbort = err.name === 'AbortError';
+    out.textContent = (isAbort
+      ? 'Yêu cầu mất quá nhiều thời gian và đã hết giờ chờ.'
+      : `Chưa thể xử lý yêu cầu: ${err.message}`) +
+      '\n\nVào mục Cài đặt để kiểm tra API key/kết nối. Nếu gặp lỗi giới hạn (429), hãy chờ quota miễn phí được làm mới hoặc thử lại sau.';
+    status.textContent = 'Chưa hoàn thành yêu cầu.';
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+function copyResult(id) {
+  const text = $(id).textContent.trim();
+  if (!text) return;
+  navigator.clipboard?.writeText(text)
+    .then(() => alert('Đã sao chép!'))
+    .catch(() => alert('Trình duyệt không hỗ trợ sao chép tự động.'));
+}
+
+function saveResult(id, title) {
+  const body = $(id).textContent.trim();
+  if (!body || body.startsWith('Câu trả lời') || body.startsWith('Bản tóm tắt') || body.startsWith('Bộ câu hỏi')) {
+    alert('Chưa có nội dung kết quả để lưu.');
+    return;
+  }
+  addNoteData(title, body);
+  alert('Đã lưu vào sổ tay!');
+}
+
+function saveSummaryNote() {
+  const customTitle = $('summaryTitle').value.trim();
+  saveResult('summaryResult', customTitle ? `Tóm tắt: ${customTitle}` : 'Tóm tắt SGK');
+}
+
+function addNoteData(title, body) {
+  const list = read('notes', []);
+  list.unshift({ title, body, date: new Date().toLocaleString('vi-VN') });
+  write('notes', list);
+  renderNotes();
+}
+
+function addNote() {
+  const t = $('noteTitle').value.trim();
+  const b = $('noteBody').value.trim();
+  if (!t || !b) {
+    alert('Nhập đầy đủ tiêu đề và nội dung nhé.');
+    return;
+  }
+  addNoteData(t, b);
+  $('noteTitle').value = '';
+  $('noteBody').value = '';
+}
+
+function renderNotes() {
+  const list = read('notes', []);
+  $('noteCount').textContent = list.length;
+  $('notesList').innerHTML = list.length
+    ? list.map((n, i) => `
+      <div class="listitem">
+        <div style="min-width:0">
+          <b>${esc(n.title)}</b>
+          <div class="muted" style="font-size:11px">${esc(n.date)}</div>
+          <div style="white-space:pre-wrap;font-size:13px;margin-top:5px">${esc(n.body.slice(0, 400))}${n.body.length > 400 ? '…' : ''}</div>
+        </div>
+        <button class="btn ghost small" onclick="deleteNote(${i})">Xóa</button>
+      </div>
+    `).join('')
+    : '<p class="muted">Chưa có ghi chú nào.</p>';
+
+  $('recentNotes').innerHTML = list.length
+    ? `<b>${esc(list[0].title)}</b><div class="muted" style="font-size:12px">${esc(list[0].body.slice(0, 180))}</div>`
+    : 'Chưa có ghi chú. Hãy lưu lại điều bạn vừa học nhé!';
+}
+
+function deleteNote(i) {
+  const list = read('notes', []);
+  list.splice(i, 1);
+  write('notes', list);
+  renderNotes();
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function exportNotes() {
+  const list = read('notes', []);
+  if (!list.length) {
+    alert('Chưa có ghi chú để xuất.');
+    return;
+  }
+  const content = list.map(n => `${n.title}\n${n.date}\n${n.body}\n\n----------------\n`).join('\n');
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'MintStudy-so-tay.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function makeCards() {
+  const lines = $('flashInput').value.split('\n').map(x => x.trim()).filter(Boolean);
+  if (!lines.length) {
+    alert('Nhập ít nhất một dòng nội dung trước nhé.');
+    return;
+  }
+  cards = lines.map(line => {
+    const parts = line.split(/\s*[:：—-]\s*/);
+    return {
+      front: parts[0],
+      back: parts.slice(1).join(' — ') || 'Hãy tự giải thích khái niệm này bằng lời của bạn.'
+    };
+  });
+  cardIndex = 0;
+  cardBack = false;
+  renderCard();
+}
+
+function renderCard() {
+  const c = cards[cardIndex];
+  $('flashCard').innerHTML = c
+    ? `<div><span class="pill">THẺ ${cardIndex + 1} / ${cards.length}</span><p>${cardBack ? 'ĐÁP ÁN / GIẢI THÍCH' : 'CÂU HỎI / TỪ KHÓA'}</p><strong>${esc(cardBack ? c.back : c.front)}</strong></div>`
+    : '<div><strong>🌿 Tạo bộ thẻ đầu tiên</strong><p>Nhập mỗi thẻ trên một dòng.</p></div>';
+}
+
+function flipCard() { if (cards.length) { cardBack = !cardBack; renderCard(); } }
+function nextCard() { if (cards.length) { cardIndex = (cardIndex + 1) % cards.length; cardBack = false; renderCard(); } }
+function prevCard() { if (cards.length) { cardIndex = (cardIndex - 1 + cards.length) % cards.length; cardBack = false; renderCard(); } }
+
+function addTask() {
+  const v = $('taskInput').value.trim();
+  if (!v) return;
+  const list = read('tasks', []);
+  list.push({ text: v, done: false });
+  write('tasks', list);
+  $('taskInput').value = '';
+  renderTasks();
+}
+
+function renderTasks() {
+  const list = read('tasks', []);
+  $('taskCount').textContent = list.filter(x => !x.done).length;
+  $('tasks').innerHTML = list.length
+    ? list.map((t, i) => `
+      <div class="listitem">
+        <label style="display:flex;gap:8px;align-items:center;cursor:pointer">
+          <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${i})">
+          <span style="${t.done ? 'text-decoration:line-through;color:#9aafa8' : ''}">${esc(t.text)}</span>
+        </label>
+        <button onclick="removeTask(${i})" class="tag">Xóa</button>
+      </div>
+    `).join('')
+    : '<p class="muted">Chưa có nhiệm vụ.</p>';
+}
+
+function toggleTask(i) {
+  const list = read('tasks', []);
+  list[i].done = !list[i].done;
+  write('tasks', list);
+  renderTasks();
+}
+
+function removeTask(i) {
+  const list = read('tasks', []);
+  list.splice(i, 1);
+  write('tasks', list);
+  renderTasks();
+}
+
+function drawTimer() {
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  $('timer').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function setTimer(m, btn) {
+  clearInterval(timerId);
+  timerId = null;
+  selectedMinutes = m;
+  seconds = m * 60;
+  $('timerStart').textContent = '▶ Bắt đầu';
+  document.querySelectorAll('#planner .tab').forEach(x => x.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  drawTimer();
+}
+
+function toggleTimer() {
+  if (timerId) {
+    clearInterval(timerId);
+    timerId = null;
+    $('timerStart').textContent = '▶ Tiếp tục';
+    return;
+  }
+  $('timerStart').textContent = 'Ⅱ Tạm dừng';
+  timerId = setInterval(() => {
+    seconds--;
+    drawTimer();
+    if (seconds <= 0) {
+      clearInterval(timerId);
+      timerId = null;
+      seconds = selectedMinutes * 60;
+      drawTimer();
+      $('timerStart').textContent = '▶ Bắt đầu';
+      $('timerMessage').textContent = 'Hoàn thành phiên học! Bạn làm tốt lắm 🌟';
+      if (selectedMinutes >= 15) {
+        const currentElapsed = Number(read('elapsed', 0)) || 0;
+        write('elapsed', currentElapsed + selectedMinutes);
+        updateStats();
+      }
+      alert('Hoàn thành phiên tập trung! Nghỉ ngơi một chút nhé.');
+    }
+  }, 1000);
+}
+
+function resetTimer() {
+  clearInterval(timerId);
+  timerId = null;
+  seconds = selectedMinutes * 60;
+  $('timerStart').textContent = '▶ Bắt đầu';
+  drawTimer();
+}
+
+function updateStats() {
+  const e = Number(read('elapsed', 0)) || 0;
+  $('studyMins').textContent = `${e} phút`;
+  $('goalText').textContent = `${Math.min(e, 25)} / 25 phút`;
+  $('goalBar').style.width = `${Math.min(100, (e / 25) * 100)}%`;
+}
+
+function resetAll() {
+  if (!confirm('Xóa toàn bộ ghi chú, nhiệm vụ và thời gian học trên thiết bị này?')) return;
+  ['notes', 'tasks', 'elapsed'].forEach(k => localStorage.removeItem('mint_' + k));
+  renderNotes();
+  renderTasks();
+  updateStats();
+}
+
+renderNotes();
+renderTasks();
+updateStats();
+drawTimer();
+if (getGeminiKey()) {
+  const keyStatus = $('apiKeyStatus');
+  if (keyStatus) keyStatus.textContent = 'Đã có API key lưu trên thiết bị này. Bạn có thể kiểm tra kết nối.';
+}
+</script>
+</body>
+</html>
